@@ -4,5 +4,8 @@ global:
 scrape_configs:
   - job_name: 'pet-catalog'
     metrics_path: '/api/metrics/'
+    authorization: #This tell kubernetes to use Bearer token authentication.
+      type: Bearer
+      credentials_file: /etc/prometheus/secrets/PROMETHEUS_TOKEN #Read the token from a file mounted inside its container.
     static_configs:
       - targets: ['pet-catalog-service.default.svc.cluster.local:8000']
