@@ -1,9 +1,11 @@
+import os
+import secrets
 from django.shortcuts import render
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from .models import Pet
 from .serializers import PetSerializer
-from django.http import HttpResponse
+from django.http import HttpResponse, HttpResponseForbidden
 from .metrics import REQUEST_COUNT, PET_COUNT, generate_latest, CONTENT_TYPE_LATEST
 
 # Endpoints of the API
@@ -43,8 +45,17 @@ class PetView(APIView):
 pet_view = PetView.as_view() #instantiate the view and assign it to a variable
 
 def metrics_view(request):
+    expected_token = os.environ.get("PROMETHEUS_TOKEN") #retrieves the value of an environment variable.
+    provided_token = request.headers.get("Authorization", "")
+
+    if not expected_token or not secrets.compare_digest( #Check if the expected token exists and matches the provided token.
+        provided_token,
+        "Bearer " + expected_token
+):
+        return HttpResponseForbidden("Authentication required")
+
     return HttpResponse(
         generate_latest(),
         content_type=CONTENT_TYPE_LATEST
-    ) 
+    )
 

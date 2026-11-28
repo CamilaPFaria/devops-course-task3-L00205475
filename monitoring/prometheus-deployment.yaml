@@ -21,7 +21,13 @@ spec:
             - name: prometheus-config-volume
               mountPath: /etc/prometheus/prometheus.yml
               subPath: prometheus.yml
+            - name: prometheus-secret-volume
+              mountPath: /etc/prometheus/secrets
+              readOnly: true  
       volumes:
         - name: prometheus-config-volume
           configMap:
             name: prometheus-config
+        - name: prometheus-secret-volume
+          secret:
+            secretName: prometheus-secret    
