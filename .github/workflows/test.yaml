@@ -9,7 +9,10 @@ on:
 
 jobs: 
   test:
-    runs-on: ubuntu-latest 
+    runs-on: ubuntu-latest
+    env:
+      DJANGO_SECRET_KEY: "ci-test-secret-key-not-for-production"
+      DJANGO_DEBUG: "False"
 
     steps: #this step checks-out the repositoy under $GITHUB_WORKSPACE, so GitHub actions runner can access it.
       - name: Checkout code #Ref.: https://github.com/actions/checkout
@@ -47,7 +50,10 @@ jobs:
           retention-days: 30      
 
   runmigrations:
-    runs-on: ubuntu-latest 
+    runs-on: ubuntu-latest
+    env:
+      DJANGO_SECRET_KEY: "ci-test-secret-key-not-for-production"
+      DJANGO_DEBUG: "False"
 
     steps: #this step checks-out the repositoy under $GITHUB_WORKSPACE, so GitHub actions runner can access it.
       - name: Checkout code #Ref.: https://github.com/actions/checkout
@@ -68,7 +74,10 @@ jobs:
           
 
   migrations-check: #check if there any pendings migrations to be created. Useful to keep the integrity of the data while working with other developers. 
-    runs-on: ubuntu-latest 
+    runs-on: ubuntu-latest
+    env:
+      DJANGO_SECRET_KEY: "ci-test-secret-key-not-for-production"
+      DJANGO_DEBUG: "False"
 
     steps: #this step checks-out the repositoy under $GITHUB_WORKSPACE, so GitHub actions runner can access it.
       - name: Checkout code #Ref.: https://github.com/actions/checkout
