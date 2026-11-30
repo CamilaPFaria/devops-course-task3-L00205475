@@ -1,4 +1,9 @@
-FROM python:3.12
+FROM python:3.12-slim
+
+# Install available Debian security updates and clean package lists.
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 

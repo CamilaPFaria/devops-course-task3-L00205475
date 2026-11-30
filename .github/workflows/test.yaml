@@ -112,6 +112,24 @@ jobs:
 
       - name: Run Bandit security scan
         run: bandit -r api petcatalog -ll #tells Bandit to report medium- and high-severity findings.
+
+  trivy-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Build Docker image for scanning #builds the docker image locally
+        run: |
+          docker build -t pet-catalog:${{ github.sha }} .
+
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@v0.36.0 #Ref.: https://github.com/aquasecurity/trivy-action
+        with:
+          image-ref: pet-catalog:${{ github.sha }}
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
         
   build-docker-image:
     runs-on: ubuntu-latest
@@ -120,6 +138,7 @@ jobs:
       - runmigrations
       - migrations-check
       - security-scan
+      - trivy-scan
 
     permissions:
       contents: read
