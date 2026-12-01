@@ -4,4 +4,4 @@ from .models import Pet
 class PetSerializer(serializers.ModelSerializer):
     class Meta:
         model = Pet
-        fields = ['name', 'species', 'age', 'created_at']
+        fields = ['name', 'species', 'created_at']
