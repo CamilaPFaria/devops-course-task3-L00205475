@@ -15,4 +15,7 @@ COPY . .
 
 EXPOSE 8000
 
-CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+## Apply pending database migrations before starting Django.
+# The database is stored in /app/data/db.sqlite3,
+# which is mounted from the Kubernetes persistent volume.
+CMD ["sh", "-c", "python manage.py migrate && exec python manage.py runserver 0.0.0.0:8000"]
