@@ -4,6 +4,8 @@ metadata:
   name: pet-catalog
 spec:
   replicas: 1 #runs one instance of the Django application.
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: pet-catalog
@@ -51,4 +53,11 @@ spec:
                 - name: Host
                   value: localhost
             initialDelaySeconds: 20
-            periodSeconds: 10      
+            periodSeconds: 10
+          volumeMounts:
+            - name: pet-catalog-storage
+              mountPath: /app/data
+      volumes:
+        - name: pet-catalog-storage
+          persistentVolumeClaim:
+            claimName: pet-catalog-pvc
