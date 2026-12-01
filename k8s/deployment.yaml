@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: pet-catalog
-          image: pet-catalog:latest #uses the Docker image that was dpeloyed into Minikube
+          image: ghcr.io/camilapfaria/devops-course-task3-l00205475:v1.0.4 #uses the Docker image that was dpeloyed into Minikube
           imagePullPolicy: Never #tells Kubernetes to use the local image instead of trying to download it.
           env:
             - name: DJANGO_SECRET_KEY
