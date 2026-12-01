@@ -3,6 +3,7 @@ import secrets
 from django.shortcuts import render
 from rest_framework.views import APIView
 from rest_framework.response import Response
+from rest_framework import status
 from .models import Pet
 from .serializers import PetSerializer
 from django.http import HttpResponse, HttpResponseForbidden
@@ -38,7 +39,10 @@ class PetView(APIView):
         serializer.is_valid(raise_exception=True) #Checks if the data satisfies the model and serializer validation rules.
         serializer.save() #Creates and saves Pet in the database.
     
-        return Response(serializer.data) #Returns the newly created Pet as serialized data.
+        return Response(
+            serializer.data,
+            status=status.HTTP_201_CREATED
+    )
     
           
         
